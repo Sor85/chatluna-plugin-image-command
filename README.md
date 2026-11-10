@@ -74,16 +74,6 @@
 - URL 图片的下载与发送由适配器负责，失败时由宿主报告。
 - 停用插件后，自定义指令随之移除，`help` 恢复原生行为。插件不修改宿主源码或内置指令。
 
-## 已知问题
-
-- `help --help` 在当前宿主中即使不启用本插件，也会报 `cannot get property "chain" without inject`。这是宿主原生问题，不影响普通 `help` 图片回复。
-- 独立宿主冷启动时，内置 help 可能先于 Koishi 服务启动并报 `cannot get property "i18n" without inject`，导致 help 指令未注册。可在**已有的**内置 help 条目中补充依赖：
-
-  ```yaml
-  - name: '@koishijs/plugin-help'
-    inject: ['koishi']
-  ```
-
 ## 协议
 
 [MIT](./LICENSE)

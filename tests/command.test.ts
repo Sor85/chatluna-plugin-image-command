@@ -97,7 +97,6 @@ describe('help 图片命令', () => {
     })
 
     it('help --help 与未加载插件时完全一致', async () => {
-        // 当前宿主的原生 help 自身选项渲染存在 chain 注入错误；不由本插件修补。
         await receive('/help --help')
         const original = sent[0].join('')
         sent = []
