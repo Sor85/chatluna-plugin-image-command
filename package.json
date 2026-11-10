@@ -4,6 +4,14 @@
     "description": "自定义指令回复预设图片，支持图片 URL、本地文件，可选替换默认帮助菜单",
     "type": "module",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Sor85/chatluna-plugin-image-command.git"
+    },
+    "homepage": "https://github.com/Sor85/chatluna-plugin-image-command#readme",
+    "bugs": {
+        "url": "https://github.com/Sor85/chatluna-plugin-image-command/issues"
+    },
     "keywords": ["chatluna-plugin", "chatluna", "image", "command", "help"],
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
