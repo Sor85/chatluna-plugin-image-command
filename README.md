@@ -2,9 +2,6 @@
 
 为 ChatLuna v2 添加自定义图片指令：每条指令回复一张预设图片，图片可以是 HTTP(S) URL 或本地文件。指令名称填写 `help` 时，用图片替换默认帮助菜单。
 
-- 适用于 **ChatLuna v2 / Cordis 4**，不适用于 Koishi 中的 ChatLuna v1。
-- 不调用模型，不依赖数据库或额外服务。
-
 ## 快速开始
 
 1. 在 ChatLuna 插件管理中添加 `chatluna-plugin-image-command`。
@@ -86,30 +83,6 @@
   - name: '@koishijs/plugin-help'
     inject: ['koishi']
   ```
-
-## 从旧版本升级
-
-- 本插件原名 `chatluna-plugin-help-image`。升级时将配置文件中的插件名改为 `chatluna-plugin-image-command`，`commands` 列表可原样保留。
-- 更早版本使用顶层 `image` 字段配置帮助图片，现已移除。请改为在 `commands` 中添加 `name: help` 的一项，填入原图片地址。
-
-## 本地开发
-
-源码仓库不安装依赖，依赖解析、构建和测试都在 ChatLuna v2 workspace 中进行。
-
-```sh
-# 在本插件源码目录：同步到 v2 仓库（也可通过 CHATLUNA_V2_ROOT 指定）
-node scripts/sync-to-v2.mjs /path/to/chatluna-v2
-
-# 在 v2 仓库根目录
-yarn install
-yarn build image-command
-yarn workspace chatluna-plugin-image-command typecheck
-yarn workspace chatluna-plugin-image-command test
-```
-
-- 同步脚本默认目标为源码目录相对的 `../../chatluna-v2-mirror/external/image-command`，只单向覆盖清单内文件，不删除目标独有文件；删除或重命名源码文件后需手动清理副本中的旧文件。
-- 测试使用真实的 Cordis/Koishi 指令管线和模拟发送端，不读取实例配置，也不向真实用户发送消息。
-- 发布前清理副本的 `lib`、`dist`、`tsconfig.tsbuildinfo`，重新构建后用 `yarn pack` 打包。
 
 ## 协议
 
