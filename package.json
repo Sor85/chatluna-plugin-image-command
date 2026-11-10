@@ -1,0 +1,66 @@
+{
+    "name": "chatluna-plugin-image-command",
+    "version": "0.0.1",
+    "description": "自定义指令回复预设图片，支持图片 URL、本地文件，可选替换默认帮助菜单",
+    "type": "module",
+    "license": "MIT",
+    "keywords": ["chatluna-plugin", "chatluna", "image", "command", "help"],
+    "main": "lib/index.js",
+    "types": "lib/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./lib/index.d.ts",
+            "default": "./lib/index.js"
+        },
+        "./package.json": "./package.json",
+        "./client": {
+            "types": "./client/index.ts",
+            "default": "./client/index.ts"
+        }
+    },
+    "files": ["lib", "dist", "client", "README.md", "LICENSE"],
+    "engines": { "node": ">=24.0.0" },
+    "scripts": {
+        "sync": "node scripts/sync-to-v2.mjs",
+        "build": "yakumo build",
+        "test": "vitest run",
+        "typecheck": "tsc -p tsconfig.test.json && tsc -p tsconfig.client.json"
+    },
+    "peerDependencies": {
+        "@chatluna/schema": ">=2.0.0-alpha.0",
+        "@chatluna/utils": ">=2.0.0-alpha.0",
+        "@satorijs/core": "~4.6.1",
+        "cordis": "4.0.0-rc.12",
+        "koishi": "^4.18.11"
+    },
+    "devDependencies": {
+        "@chatluna/permission": "workspace:*",
+        "@chatluna/ui-client": "workspace:*",
+        "@chatluna/ui-kit": "workspace:*",
+        "@chatluna/ui-schema-form": "workspace:*",
+        "@chatluna/ui-server": "workspace:*",
+        "@cordisjs/plugin-database": "4.2.0",
+        "@chatluna/schema": "workspace:*",
+        "@chatluna/utils": "workspace:*",
+        "@koishijs/plugin-help": "^2.4.6",
+        "@satorijs/core": "~4.6.1",
+        "@types/node": "^24.0.0",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "lucide-react": "^1.31.0",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "cordis": "4.0.0-rc.12",
+        "koishi": "npm:@koishijs/core@4.18.11",
+        "typescript": "7.0.2",
+        "vitest": "^3.2.4"
+    },
+    "cordis": {
+        "description": {
+            "zh": "自定义指令回复预设图片，支持图片 URL、本地文件，可选替换默认帮助菜单",
+            "en": "Reply to custom commands with preset images from URLs or local files, optionally replacing the help menu"
+        },
+        "service": { "required": ["koishi"], "optional": ["chatluna_webui"] }
+    }
+}
