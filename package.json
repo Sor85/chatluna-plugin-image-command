@@ -1,6 +1,6 @@
 {
     "name": "chatluna-plugin-image-command",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "自定义指令回复预设图片，支持图片 URL、本地文件，可选替换默认帮助菜单",
     "type": "module",
     "license": "MIT",
