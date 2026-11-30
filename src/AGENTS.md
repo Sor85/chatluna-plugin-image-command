@@ -10,3 +10,4 @@
 - `help` 只通过命令执行前监听器替换无参数、无选项的菜单；其他名称注册权限等级 0 的独立命令，校验额外参数和未知选项。命令及监听器都绑定插件生命周期。
 - URL 交给适配器处理，本地路径通过配置基准目录解析并读为图片数据。不得将聊天参数解释成文件路径或 URL；单项读取失败只能影响本次调用。
 - 测试至少覆盖多项分发、中文名称、规范化冲突、旧字段不再渲染或生效、原生帮助保留、卸载和服务重载。
+- `yml.d.ts` 为宿主 ui-client 入口导入的 `locales/*.yml` 提供类型：`src` 经 `@chatluna/ui-server` 类型引入该入口，放在 `src` 才能让主 tsconfig 与 `tsconfig.client.json` 共用；vitest 通过 `@cordisjs/unyaml/vite` 加载真实文案，桩成空模块会让 schema-form 的 aria-label 等文案缺失。

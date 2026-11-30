@@ -90,7 +90,7 @@ describe('图片指令表格', () => {
         style.textContent = await readFile(resolve(dirname(fileURLToPath(import.meta.url)), '../client/command-table.css'), 'utf8')
         document.head.append(style)
         try {
-            const controls = table().querySelectorAll('.image-command-inline-text > .min-w-0 > .flex.justify-end > .w-56')
+            const controls = table().querySelectorAll('.image-command-inline-text > .min-w-0 > .flex.justify-end > .w-44')
             expect(controls).toHaveLength(4)
             expect([...controls].map(control => getComputedStyle(control).width)).toEqual(['100%', '100%', '100%', '100%'])
             expect(table().querySelectorAll('.image-command-inline-text [role="switch"]')).toHaveLength(0)

@@ -48,6 +48,7 @@
         "@chatluna/ui-schema-form": "workspace:*",
         "@chatluna/ui-server": "workspace:*",
         "@cordisjs/plugin-database": "4.2.0",
+        "@cordisjs/unyaml": "^3.0.0",
         "@chatluna/schema": "workspace:*",
         "@chatluna/utils": "workspace:*",
         "@koishijs/plugin-help": "^2.4.6",
