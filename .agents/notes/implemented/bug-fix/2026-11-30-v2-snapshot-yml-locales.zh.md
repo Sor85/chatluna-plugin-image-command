@@ -8,7 +8,7 @@ Status: implemented
 
 ## Decision
 
-- 在 `src/yml.d.ts` 声明 `*.yml`，主构建、客户端与测试 tsconfig 共用同一份声明。
+- `*.yml` 模块声明由宿主 `@chatluna/ui-client/client` 的 `assets.d.ts` 提供（v2-mirror#599 修复后），插件不自带；修复前曾在 `src/yml.d.ts` 自带一份。
 - vitest 使用 `@cordisjs/unyaml/vite` 加载真实文案，新增开发依赖 `@cordisjs/unyaml`。
 - 宽度选择器及其 DOM/CSS 回归改为匹配 `.w-44`。
 
@@ -20,4 +20,4 @@ Status: implemented
 
 ## Consequences
 
-上游 `stream.ts(120,20)` 修复前，`yarn build image-command` 与 typecheck 仍以该条错误退出。宽度选择器继续依赖宿主 embedded DOM 与控件宽度类，宿主再调整时由同一测试发现。
+上游 `stream.ts(120,20)` 已随 v2-mirror#599 修复，`yarn build image-command` 与 typecheck 不再报该错误。宽度选择器继续依赖宿主 embedded DOM 与控件宽度类，宿主再调整时由同一测试发现。

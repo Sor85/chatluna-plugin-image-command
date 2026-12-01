@@ -8,7 +8,7 @@ The host `@chatluna/ui-client/client` and `@chatluna/ui-schema-form/client` entr
 
 ## Decision
 
-- Declare `*.yml` in `src/yml.d.ts` so the main, client and test tsconfigs share one declaration.
+- The host `@chatluna/ui-client/client` `assets.d.ts` declares `*.yml` (since v2-mirror#599); the plugin ships no declaration of its own. Before that fix it carried one in `src/yml.d.ts`.
 - Load real locale text in vitest through `@cordisjs/unyaml/vite`, adding the `@cordisjs/unyaml` dev dependency.
 - Match `.w-44` in the width selector and its DOM/CSS regression test.
 
@@ -20,4 +20,4 @@ The host `@chatluna/ui-client/client` and `@chatluna/ui-schema-form/client` entr
 
 ## Consequences
 
-Until upstream fixes `stream.ts(120,20)`, `yarn build image-command` and typecheck still exit with that single error. The width selector still depends on the host embedded DOM and control width class; the same test catches future host changes.
+Upstream `stream.ts(120,20)` is fixed by v2-mirror#599; `yarn build image-command` and typecheck no longer report it. The width selector still depends on the host embedded DOM and control width class; the same test catches future host changes.
