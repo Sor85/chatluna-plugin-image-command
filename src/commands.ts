@@ -1,6 +1,6 @@
 import type { Context } from 'cordis'
 import { Command } from 'koishi'
-import { resolveFromBaseUrl } from '@chatluna/utils'
+import { baseDirOf } from '@chatluna/utils'
 import type { ImageCommand } from './index'
 import { loadImage } from './image'
 
@@ -24,7 +24,7 @@ function collectEnabled(ctx: Context, commands: readonly ImageCommand[]) {
 
 export function registerImageCommands(ctx: Context, commands: readonly ImageCommand[]) {
     const images = collectEnabled(ctx, commands)
-    const baseDir = resolveFromBaseUrl(ctx.baseUrl, '.')
+    const baseDir = baseDirOf(ctx)
     const reply = async (name: string, image: string) => {
         try {
             return await loadImage(image, baseDir)
