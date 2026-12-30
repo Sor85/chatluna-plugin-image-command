@@ -1,11 +1,13 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { Context, type Fiber } from 'cordis'
+import Fs from '@cordisjs/fs'
+import NodeFs from '@cordisjs/fs-node'
+import { installNamespace } from 'chatluna/namespace'
 import { h, Session } from '@satorijs/core'
 import permission from '@chatluna/permission'
-import database from '@cordisjs/plugin-database'
+import database from '@cordisjs/database'
 import koishi from 'koishi'
 import * as help from '@koishijs/plugin-help'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -21,12 +23,15 @@ let messageId = 0
 
 beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), 'image-command-'))
-    ctx = new Context()
-    ctx.baseUrl = pathToFileURL(join(directory, 'chatluna.yml')).href
+    ctx = installNamespace(new Context())
+    await ctx.plugin(Fs, { baseUrl: directory })
+    await ctx.plugin(NodeFs)
     await ctx.plugin(permission, {})
     await ctx.plugin(database)
-    koishiFiber = await ctx.plugin(koishi, { prefix: ['/', ''], autoAuthorize: 1 })
-    helpFiber = await ctx.plugin(help, { shortcut: true })
+    koishiFiber = ctx.plugin(koishi, { prefix: ['/', ''], autoAuthorize: 1 })
+    await koishiFiber
+    helpFiber = ctx.plugin(help, { shortcut: true })
+    await helpFiber
     ctx.command('ping', '测试指令').action(() => 'pong')
     ctx.koishi.commander.get('help')?.alias('menu')
     sent = []
@@ -121,7 +126,8 @@ describe('help 图片命令', () => {
     })
 
     it('卸载后恢复原 help，再加载时不重复发送', async () => {
-        const fiber = await ctx.plugin(imageCommand, { commands: [{ name: 'help', image: imageUrl }] })
+        const fiber = ctx.plugin(imageCommand, { commands: [{ name: 'help', image: imageUrl }] })
+        await fiber
         await receive('/help')
         await fiber.dispose()
         await receive('/help')
@@ -137,9 +143,11 @@ describe('help 图片命令', () => {
     it('先于内置 help 加载时仍可拦截', async () => {
         await helpFiber.dispose()
         await koishiFiber.dispose()
-        koishiFiber = await ctx.plugin(koishi, { prefix: ['/', ''] })
+        koishiFiber = ctx.plugin(koishi, { prefix: ['/', ''] })
+        await koishiFiber
         await ctx.plugin(imageCommand, { commands: [{ name: 'help', image: imageUrl }] })
-        helpFiber = await ctx.plugin(help, { shortcut: false })
+        helpFiber = ctx.plugin(help, { shortcut: false })
+        await helpFiber
         await receive('/help')
         expect(sent).toHaveLength(1)
         expect(sent[0][0].type).toBe('img')
@@ -150,8 +158,10 @@ describe('help 图片命令', () => {
         await receive('/help')
         await helpFiber.dispose()
         await koishiFiber.dispose()
-        koishiFiber = await ctx.plugin(koishi, { prefix: ['/', ''] })
-        helpFiber = await ctx.plugin(help, { shortcut: false })
+        koishiFiber = ctx.plugin(koishi, { prefix: ['/', ''] })
+        await koishiFiber
+        helpFiber = ctx.plugin(help, { shortcut: false })
+        await helpFiber
         await receive('/help')
         expect(sent).toHaveLength(2)
         expect(sent[1]).toHaveLength(1)
@@ -217,10 +227,12 @@ describe('多项自定义图片指令', () => {
     })
 
     it('保存开关状态后可停用再启用，且不遗留命令', async () => {
-        let fiber = await ctx.plugin(imageCommand, { commands: [{ name: 'rules', image: imageUrl, enabled: true }] })
+        let fiber = ctx.plugin(imageCommand, { commands: [{ name: 'rules', image: imageUrl, enabled: true }] })
+        await fiber
         await receive('/rules')
         await fiber.dispose()
-        fiber = await ctx.plugin(imageCommand, { commands: [{ name: 'rules', image: imageUrl, enabled: false }] })
+        fiber = ctx.plugin(imageCommand, { commands: [{ name: 'rules', image: imageUrl, enabled: false }] })
+        await fiber
         expect(ctx.koishi.commander.get('rules')).toBeUndefined()
         await receive('/rules')
         expect(sent).toHaveLength(1)
@@ -349,7 +361,8 @@ describe('多项自定义图片指令', () => {
 
     it('卸载时删除自定义指令，重新加载不遗留重复注册', async () => {
         const config = { commands: [{ name: 'rules', image: imageUrl }] }
-        const fiber = await ctx.plugin(imageCommand, config)
+        const fiber = ctx.plugin(imageCommand, config)
+        await fiber
         await receive('/rules')
         await fiber.dispose()
         expect(ctx.koishi.commander.get('rules')).toBeUndefined()
@@ -364,8 +377,10 @@ describe('多项自定义图片指令', () => {
         await ctx.plugin(imageCommand, { commands: [{ name: 'help', image: imageUrl }, { name: 'rules', image: imageUrl }] })
         await helpFiber.dispose()
         await koishiFiber.dispose()
-        koishiFiber = await ctx.plugin(koishi, { prefix: ['/', ''] })
-        helpFiber = await ctx.plugin(help, { shortcut: false })
+        koishiFiber = ctx.plugin(koishi, { prefix: ['/', ''] })
+        await koishiFiber
+        helpFiber = ctx.plugin(help, { shortcut: false })
+        await helpFiber
         await receive('/help')
         await receive('/rules')
         expect(sent).toHaveLength(2)

@@ -7,6 +7,6 @@
 - 字符串渲染器在 embedded 模式下仍保留宿主 `justify-end` 和 `w-44`（宿主 `controlWidthClass`）。只在文本单元格的 `.image-command-inline-text` 范围将该直接控件宽度设为 100%，保持输入边缘与表头对齐，不影响开关或其他表单；DOM/CSS 回归守住该选择器与宿主结构的契约。
 - 变更只通过 `onChange` 返回；保留顺序、未知字段和空数组，只渲染 commands 表格，不提供旧版顶层图片输入。新增项显式写入字段默认值；结构调整时重建行，避免控件草稿串行。
 - 根容器显式指定字号和行高，宽表横向滚动沿用宿主 Table，不覆盖滚动条、指针或模态组件行为。
-- 注册通过 Cordis effect 自动注销；服务端仅可选依赖 `chatluna_webui`，无 WebUI 时命令仍可运行。
+- 注册通过 Cordis effect 自动注销；服务端仅可选依赖 `chatluna:webui`，无 WebUI 时命令仍可运行。
 - `@chatluna/ui-client` 开发依赖用于宿主识别客户端构建。客户端输出到副本 `dist`，新增 Tailwind 类后完整重启宿主再验证。
 - jsdom 测试挂载真实 SchemaForm 和 ui-kit，验证操作与数据契约；它不代表浏览器布局或视觉验收。未获要求不主动运行浏览器。

@@ -36,8 +36,8 @@ export const Config: Schema<Config> = Schema.object({
 export const inject = ['koishi']
 
 export function apply(ctx: Context, config: Config) {
-    ctx.inject(['chatluna_webui'], ctx => {
-        ctx.chatluna_webui.addEntry({
+    ctx.inject(['chatluna:webui'], ctx => {
+        ctx.chatluna.webui.addEntry({
             baseUrl: import.meta.url,
             source: '../client/index.ts',
             bundle: '../dist/client.js',

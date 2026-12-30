@@ -1,6 +1,6 @@
 import type { Context } from 'cordis'
 import { Command } from 'koishi'
-import { baseDirOf } from '@chatluna/utils'
+import { baseDirOf, loggerOf } from '@chatluna/utils'
 import type { ImageCommand } from './index'
 import { loadImage } from './image'
 
@@ -29,7 +29,7 @@ export function registerImageCommands(ctx: Context, commands: readonly ImageComm
         try {
             return await loadImage(image, baseDir)
         } catch (error) {
-            ctx.logger.warn('Failed to load image for command %s: %s', name, error instanceof Error ? error.message : String(error))
+            loggerOf(ctx).warn('Failed to load image for command %s: %s', name, error instanceof Error ? error.message : String(error))
             return LOAD_FAILED
         }
     }
