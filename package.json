@@ -6,11 +6,11 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Sor85/chatluna-plugin-image-command.git"
+        "url": "git+https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-command.git"
     },
-    "homepage": "https://github.com/Sor85/chatluna-plugin-image-command#readme",
+    "homepage": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-command#readme",
     "bugs": {
-        "url": "https://github.com/Sor85/chatluna-plugin-image-command/issues"
+        "url": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-image-command/issues"
     },
     "keywords": ["chatluna-plugin", "chatluna", "image", "command", "help"],
     "main": "lib/index.js",
