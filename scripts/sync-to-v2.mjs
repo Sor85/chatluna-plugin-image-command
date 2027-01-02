@@ -31,7 +31,7 @@ if (existsSync(targetManifest)) {
 mkdirSync(target, { recursive: true })
 for (const entry of [
     'src', 'client', 'tests', 'scripts', '.agents', 'AGENTS.md', 'package.json',
-    'tsconfig.json', 'tsconfig.client.json', 'tsconfig.test.json', 'vitest.config.ts', 'README.md', 'LICENSE',
+    'tsconfig.json', 'tsconfig.client.json', 'tsconfig.test.json', 'vitest.config.ts', 'README.md', 'CHANGELOG.md', 'LICENSE',
 ]) {
     cpSync(path.join(source, entry), path.join(target, entry), { recursive: true })
 }
