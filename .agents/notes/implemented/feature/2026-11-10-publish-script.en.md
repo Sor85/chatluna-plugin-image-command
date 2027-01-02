@@ -20,4 +20,6 @@ The plugin depends on `@chatluna/*`, which only exists in the private v2 reposit
 
 ## Consequences
 
+Since 2027-01-02 releases go through GitHub Actions with npm Trusted Publishing, and the `scripts/publish.mjs` described here has been removed; see the root `AGENTS.md` for the current flow. The original consequences follow.
+
 Configure and push an `origin` remote before releasing. Once v2 is public and `@chatluna/*` is on npm, switch to Trusted Publishing.

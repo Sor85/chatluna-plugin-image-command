@@ -20,4 +20,6 @@ Status: implemented
 
 ## Consequences
 
+2027-01-02 起改由 GitHub Actions 经 npm Trusted Publishing 发布，本文的 `scripts/publish.mjs` 已删除；当前流程见根 `AGENTS.md`。以下保留当时的结论。
+
 发布前需要为仓库配置 `origin` 并推送。v2 公开且 `@chatluna/*` 发布到 npm 后，可改为 Trusted Publishing。

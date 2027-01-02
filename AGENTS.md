@@ -14,10 +14,7 @@ ChatLuna v2（Cordis 4）外部插件，为多项自定义指令回复预设图�
 
 ## 发布
 
-- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。`scripts/publish.mjs` 只用于 `--dry-run` 演练或 Actions 不可用时的应急发布：它发布后也会推送标签，会再触发一次 Actions 并因版本已存在而失败。
-- 在本机执行 `node scripts/publish.mjs`；`--dry-run` 只演练不发布，账号开了两步验证时加 `--otp=<验证码>`。不经 yarn 运行：本仓库没有 `yarn.lock`，Yarn 4 会在启动脚本前报错；无交互终端时 npm 直接以 `EOTP` 退出，所以验证码用 `--otp` 传入。
-- 脚本要求工作区干净、已配置 `origin` 且提交已推送、npm 已登录、`v<版本>` tag 不存在。流程：清空副本中由同步管理的源码目录后重新同步，清空 `lib`、`dist`、`tsconfig.tsbuildinfo` 后构建，跑 test 与 typecheck，`yarn pack` 打包、解压后从目录 `npm publish`，最后打 `v<版本>` tag 并推送。发版前只需修改并推送 `package.json` 的 `version`。
-- 原因：同步只覆盖不删除，残留文件会被打进包；`tsconfig.tsbuildinfo` 残留时 tsc 不再生成类型声明；`yarn pack` 才会改写 `workspace:*`；直接发布 tgz 时 npm 元数据缺少 `readme`，插件市场显示「暂无说明」。
+- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。只演练不发布时，在 Actions 页面手动运行该工作流。
 
 ## 数据安全与运行
 
